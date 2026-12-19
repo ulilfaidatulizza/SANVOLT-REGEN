@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANDVOLT REGEN | Monitoring System</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --bg: #08111f;
+  --panel: #111e30;
+  --panel2: #17283b;
+  --green: #39d98a;
+  --blue: #42b7f5;
+  --orange: #ffb454;
+  --red: #ff647c;
+  --text: #edf5ff;
+  --muted: #91a4ba;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+header {
+  padding: 25px 5%;
+  background: #0d1a2b;
+  border-bottom: 1px solid #263b50;
+}
+.brand {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+h1 { margin: 9px 0; font-size: 29px; }
+.subtitle { color: var(--muted); font-size: 14px; }
+main { max-width: 1250px; margin: auto; padding: 25px 5%; }
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.status {
+  padding: 9px 14px;
+  border-radius: 20px;
+  background: #263b50;
+  font-size: 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+.card, .panel {
+  background: var(--panel);
+  border: 1px solid #263b50;
+  border-radius: 15px;
+  padding: 20px;
+}
+.card small { color: var(--muted); }
+.value {
+  font-size: 29px;
+  font-weight: bold;
+  margin: 13px 0 5px;
+}
+.unit { color: var(--muted); font-size: 12px; }
+.green { color: var(--green); }
+.blue { color: var(--blue); }
+.orange { color: var(--orange); }
+.red { color: var(--red); }
+.section-title { margin: 30px 0 15px; font-size: 18px; }
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.panel h3 { margin-top: 0; font-size: 15px; }
+.chart-wrap { height: 260px; }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.info-box {
+  background: var(--panel2);
+  border-radius: 10px;
+  padding: 16px;
+}
+.info-box small { color: var(--muted); }
+.info-box strong {
+  display: block;
+  margin-top: 9px;
+  font-size: 18px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  padding: 13px 10px;
+  text-align: left;
+  border-bottom: 1px solid #263b50;
+}
+th { color: var(--green); }
+.table-wrap { overflow-x: auto; }
+button {
+  border: 0;
+  background: var(--green);
+  color: #061322;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media(max-width:800px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .charts { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:450px) {
+  .cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">SANDVOLT REGEN TECHNOLOGY</div>
+  <h1>Thermal Energy & CO Monitoring</h1>
+  <div class="subtitle">
+    Sistem pemantauan baterai termal pasir dan respons sensor MQ-7 berbasis IoT
+  </div>
+</header>
+
+<main>
+
+  <div class="topline">
+    <div>
+      <strong>Dashboard Pemantauan</strong><br>
+      <span class="subtitle">Data langsung dari perangkat ESP8266</span>
+    </div>
+    <div class="status" id="connection">● Menghubungkan...</div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <small>SUHU TENGAH PASIR</small>
+      <div class="value green" id="tengah">--</div>
+      <div class="unit">°C | Thermocouple 1</div>
+    </div>
+
+    <div class="card">
+      <small>SUHU PERMUKAAN</small>
+      <div class="value blue" id="permukaan">--</div>
+      <div class="unit">°C | Thermocouple 2</div>
+    </div>
+
+    <div class="card">
+      <small>ENERGI TERMAL</small>
+      <div class="value orange" id="energi">--</div>
+      <div class="unit">kJ | Estimasi penyimpanan</div>
+    </div>
+
+    <div class="card">
+      <small>RESPONS SENSOR MQ-7</small>
+      <div class="value red" id="mq7">--</div>
+      <div class="unit">ADC | Bukan nilai ppm</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Grafik Pemantauan Real-Time</h2>
+
+  <div class="charts">
+    <div class="panel">
+      <h3>Perubahan Suhu Pasir</h3>
+      <div class="chart-wrap">
+        <canvas id="temperatureChart"></canvas>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Respons Sensor MQ-7</h3>
+      <div class="chart-wrap">
+        <canvas id="mqChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Status Perangkat</h2>
+
+  <div class="info-grid">
+    <div class="info-box">
+      <small>STATUS HEATER</small>
+      <strong id="heater">--</strong>
+    </div>
+    <div class="info-box">
+      <small>WAKTU PENGUJIAN</small>
+      <strong id="waktu">--</strong>
+    </div>
+    <div class="info-box">
+      <small>PEMBARUAN TERAKHIR</small>
+      <strong id="update">--</strong>
+    </div>
+  </div>
+
+  <h2 class="section-title">Riwayat Pengujian</h2>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px">
+      <h3>Data Pengukuran</h3>
+      <button onclick="downloadCSV()">Unduh CSV</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>Suhu Tengah</th>
+            <th>Suhu Permukaan</th>
+            <th>Energi (kJ)</th>
+            <th>MQ-7 ADC</th>
+          </tr>
+        </thead>
+        <tbody id="history">
+          <tr><td colspan="5">Menunggu data dari perangkat...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  SANDVOLT REGEN © 2026 | ESP8266 IoT Monitoring System
+</footer>
+
+<script>
+// ========================================
+// KONFIGURASI THINGSPEAK
+// ========================================
+
+// GANTI DENGAN CHANNEL ID MILIKMU
+const CHANNEL_ID = "ISI_CHANNEL_ID";
+
+// JIKA CHANNEL PRIVATE, MASUKKAN READ API KEY
+// JIKA PUBLIC, BIARKAN KOSONG
+const READ_API_KEY = "";
+
+const API_URL =
+  `https://api.thingspeak.com/channels/${CHANNEL_ID}/feeds.json?results=60` +
+  (READ_API_KEY ? `&api_key=${READ_API_KEY}` : "");
+
+// ========================================
+// GRAFIK
+// ========================================
+
+const labels = [];
+const temp1Data = [];
+const temp2Data = [];
+const mqData = [];
+
+const commonOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  animation: false,
+  plugins: {
+    legend: { labels: { color: "#edf5ff" } }
+  },
+  scales: {
+    x: {
+      ticks: { color: "#91a4ba" },
+      grid: { color: "#263b50" }
+    },
+    y: {
+      ticks: { color: "#91a4ba" },
+      grid: { color: "#263b50" }
+    }
+  }
+};
+
+const temperatureChart = new Chart(
+  document.getElementById("temperatureChart"),
+  {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "Suhu Tengah",
+          data: temp1Data,
+          borderColor: "#39d98a",
+          tension: 0.3
+        },
+        {
+          label: "Suhu Permukaan",
+          data: temp2Data,
+          borderColor: "#42b7f5",
+          tension: 0.3
+        }
+      ]
+    },
+    options: commonOptions
+  }
+);
+
+const mqChart = new Chart(
+  document.getElementById("mqChart"),
+  {
+    type: "line",
+    data: {
+      labels: [],
+      datasets: [{
+        label: "MQ-7 ADC",
+        data: mqData,
+        borderColor: "#ff647c",
+        tension: 0.3
+      }]
+    },
+    options: commonOptions
+  }
+);
+
+// ========================================
+// AMBIL DATA DARI THINGSPEAK
+// ========================================
+
+async function loadData() {
+  if (CHANNEL_ID === "ISI_CHANNEL_ID") {
+    document.getElementById("connection").textContent =
+      "● Isi Channel ID terlebih dahulu";
+    return;
+  }
+
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    const result = await response.json();
+    const feeds = result.feeds || [];
+
+    if (feeds.length === 0) {
+      throw new Error("Belum ada data");
+    }
+
+    const latest = feeds[feeds.length - 1];
+    const lastTime = new Date(latest.created_at);
+    const age = (Date.now() - lastTime.getTime()) / 1000;
+
+    const t1 = Number(latest.field1);
+    const t2 = Number(latest.field2);
+    const energy = Number(latest.field3);
+    const mq = Number(latest.field4);
+    const heater = latest.field5;
+    const elapsed = latest.field6;
+
+    document.getElementById("connection").textContent =
+      age < 120 ? "● PERANGKAT ONLINE" : "● DATA TERAKHIR LAMA";
+
+    document.getElementById("tengah").textContent =
+      Number.isFinite(t1) ? t1.toFixed(2) : "--";
+
+    document.getElementById("permukaan").textContent =
+      Number.isFinite(t2) ? t2.toFixed(2) : "--";
+
+    document.getElementById("energi").textContent =
+      Number.isFinite(energy) ? energy.toFixed(2) : "--";
+
+    document.getElementById("mq7").textContent =
+      Number.isFinite(mq) ? mq : "--";
+
+    document.getElementById("heater").textContent =
+      heater === "1" ? "MENYALA" :
+      heater === "0" ? "MATI" : "--";
+
+    document.getElementById("waktu").textContent =
+      elapsed ? elapsed + " detik" : "--";
+
+    document.getElementById("update").textContent =
+      lastTime.toLocaleTimeString("id-ID");
+
+    // GRAFIK SUHU
+    const validFeeds = feeds.filter(f =>
+      f.field1 !== null && f.field2 !== null
+    );
+
+    labels.length = 0;
+    temp1Data.length = 0;
+    temp2Data.length = 0;
+    mqData.length = 0;
+
+    validFeeds.forEach(f => {
+      const time = new Date(f.created_at).toLocaleTimeString("id-ID");
+
+      labels.push(time);
+      temp1Data.push(Number(f.field1));
+      temp2Data.push(Number(f.field2));
+      mqData.push(Number(f.field4));
+    });
+
+    temperatureChart.update();
+
+    mqChart.data.labels = labels.slice();
+    mqChart.data.datasets[0].data = mqData;
+    mqChart.update();
+
+    // TABEL RIWAYAT
+    const history = document.getElementById("history");
+    history.innerHTML = "";
+
+    feeds.slice().reverse().forEach(f => {
+      const date = new Date(f.created_at).toLocaleString("id-ID");
+
+      const row = document.createElement("tr");
+      const values = [
+        date,
+        f.field1 ?? "--",
+        f.field2 ?? "--",
+        f.field3 ?? "--",
+        f.field4 ?? "--"
+      ];
+
+      values.forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+      history.appendChild(row);
+    });
+
+  } catch (error) {
+    document.getElementById("connection").textContent =
+      "● GAGAL MENGAMBIL DATA";
+    console.error(error);
+  }
+}
+
+// ========================================
+// UNDUH RIWAYAT CSV
+// ========================================
+
+function downloadCSV() {
+  const rows = [
+    ["Waktu", "Suhu Tengah", "Suhu Permukaan", "Energi kJ", "MQ7 ADC"]
+  ];
+
+  document.querySelectorAll("#history tr").forEach(tr => {
+    const values = Array.from(tr.querySelectorAll("td"))
+      .map(td => td.textContent);
+    if (values.length === 5) rows.push(values);
+  });
+
+  const csv = rows.map(row =>
+    row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(",")
+  ).join("\n");
+
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+
+  link.href = URL.createObjectURL(blob);
+  link.download = "data-sandvolt-regen.csv";
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+}
+
+// Perbarui data setiap 20 detik
+loadData();
+setInterval(loadData, 20000);
+</script>
+
+</body>
+</html>
