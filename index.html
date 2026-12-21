@@ -4,154 +4,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SANDVOLT REGEN</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<title>SANDVOLT REGEN | BY MAN 1 TULUNGAGUNG</title>
 
 <style>
-:root {
-  --green:#174b3a;
-  --green2:#237457;
-  --orange:#d68a32;
-  --ink:#202b30;
-  --muted:#718087;
-  --line:#e3e9e7;
-  --bg:#f4f7f6;
-  --white:#ffffff;
-  --red:#c94d42;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-* {box-sizing:border-box}
+
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:Arial,Helvetica,sans-serif;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  color: #17212b;
 }
+
 header {
-  background:#fff;
-  border-bottom:1px solid var(--line);
-  padding:18px 4%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+  background: #172b3a;
+  color: white;
+  padding: 22px 6%;
 }
-.brand {display:flex;align-items:center;gap:12px}
-.logo {
-  width:43px;height:43px;border-radius:9px;
-  background:var(--green);color:white;
-  display:grid;place-items:center;font-weight:bold;
-  font-size:19px;
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
-.brand h1 {font-size:18px;margin:0;letter-spacing:1px}
-.brand p {margin:4px 0 0;color:var(--muted);font-size:11px}
-.header-right {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.pill {
-  border:1px solid var(--line);padding:9px 12px;
-  border-radius:6px;font-size:12px;background:white;
+
+.brand {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
-.dot {
-  display:inline-block;width:8px;height:8px;
-  border-radius:50%;background:#999;margin-right:6px;
+
+.brand span {
+  color: #66c59a;
 }
-.dot.online {background:#269b69}
-.dot.offline {background:var(--red)}
-button {
-  border:0;border-radius:6px;padding:10px 14px;
-  cursor:pointer;font-weight:600;font-size:12px;
+
+.subtitle {
+  color: #c4d1da;
+  font-size: 12px;
+  margin-top: 6px;
 }
-.primary {background:var(--green);color:white}
-.secondary {background:#edf2ef;color:var(--green)}
-main {max-width:1450px;margin:auto;padding:28px 4% 50px}
-.page-title {
-  display:flex;justify-content:space-between;
-  align-items:flex-end;gap:15px;margin-bottom:24px;
+
+.connection {
+  background: #344b5b;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 13px;
 }
-.eyebrow {
-  color:var(--green2);font-weight:bold;
-  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 30px 20px;
 }
-h2 {font-size:25px;margin:8px 0}
-.subtitle {font-size:13px;color:var(--muted);line-height:1.6}
-.updated {font-size:11px;color:var(--muted);text-align:right}
+
 .section-title {
-  display:flex;align-items:center;justify-content:space-between;
-  margin:26px 0 13px;
+  font-size: 17px;
+  margin-bottom: 16px;
+  color: #243b4b;
 }
-.section-title h3 {font-size:15px;margin:0}
-.section-title span {font-size:11px;color:var(--muted)}
+
 .grid {
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 28px;
 }
+
 .card {
-  background:white;border:1px solid var(--line);
-  border-radius:9px;padding:18px;min-width:0;
+  background: white;
+  padding: 21px;
+  border: 1px solid #e1e7eb;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.035);
 }
-.metric-label {
-  font-size:11px;color:var(--muted);font-weight:bold;
-  text-transform:uppercase;letter-spacing:.5px;
+
+.card-label {
+  font-size: 12px;
+  color: #71808b;
+  text-transform: uppercase;
+  letter-spacing: .5px;
 }
-.metric-value {
-  font-size:29px;font-weight:700;margin:15px 0 7px;
-  color:var(--green);overflow-wrap:anywhere;
+
+.value {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 15px;
 }
-.metric-unit {font-size:12px;color:var(--muted)}
-.metric-foot {font-size:11px;color:var(--muted);margin-top:13px}
-.metric-icon {
-  float:right;color:var(--orange);font-size:19px;
+
+.unit {
+  font-size: 12px;
+  color: #82909b;
+  margin-top: 5px;
 }
-.panel-grid {
-  display:grid;grid-template-columns:1.5fr 1fr;gap:14px;
+
+.heater-card {
+  border-left: 4px solid #aeb9c1;
 }
-.panel-title {font-size:14px;font-weight:bold;margin-bottom:5px}
-.panel-subtitle {font-size:11px;color:var(--muted);margin-bottom:17px}
-.chart-wrap {height:270px;position:relative}
+
+.heater-on {
+  color: #16834a;
+}
+
+.heater-off {
+  color: #687581;
+}
+
+.online {
+  color: #16834a;
+}
+
+.offline {
+  color: #cf4545;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 9px;
+  border: 1px solid #e1e7eb;
+  margin-bottom: 20px;
+}
+
+.panel h2 {
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.chart-container {
+  width: 100%;
+  height: 260px;
+  position: relative;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+}
+
 .status-row {
-  display:flex;justify-content:space-between;align-items:center;
-  border-bottom:1px solid var(--line);padding:13px 0;gap:10px;
-  font-size:12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0f2;
+  font-size: 13px;
 }
-.status-row:last-child {border-bottom:0}
-.status-value {font-weight:bold;color:var(--green);text-align:right}
-.status-value.warning {color:#bd7b25}
-.status-value.error {color:var(--red)}
-.notice {
-  background:#fff8ec;border:1px solid #f0dfc2;
-  color:#80591e;padding:13px;border-radius:7px;
-  font-size:11px;line-height:1.6;margin-top:14px;
+
+.status-row:last-child {
+  border-bottom: none;
 }
-.table-wrap {overflow-x:auto}
-table {border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap}
-th {
-  background:#f3f6f5;color:#61716c;text-align:left;
-  padding:12px;font-size:10px;text-transform:uppercase;
-}
-td {padding:12px;border-bottom:1px solid var(--line)}
-.empty {text-align:center;color:var(--muted);padding:25px}
-.log-item {
-  padding:12px 0;border-bottom:1px solid var(--line);
-  font-size:11px;line-height:1.6;
-}
-.log-item:last-child {border:0}
-.log-time {color:var(--muted);font-size:10px}
+
 footer {
-  background:white;border-top:1px solid var(--line);
-  padding:20px 4%;text-align:center;
-  color:var(--muted);font-size:11px;line-height:1.8;
+  background: #172b3a;
+  color: #c4d1da;
+  padding: 23px;
+  text-align: center;
+  font-size: 12px;
 }
-@media(max-width:850px) {
-  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .panel-grid {grid-template-columns:1fr}
+
+@media(max-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-@media(max-width:520px) {
-  header {align-items:flex-start;flex-direction:column}
-  .page-title {align-items:flex-start;flex-direction:column}
-  .updated {text-align:left}
-  .grid {gap:9px}
-  .card {padding:13px}
-  .metric-value {font-size:23px}
-  h2 {font-size:21px}
-  main {padding-top:20px}
+
+@media(max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -159,590 +184,457 @@ footer {
 <body>
 
 <header>
-  <div class="brand">
-    <div class="logo">SR</div>
+  <div class="header-content">
     <div>
-      <h1>SANDVOLT REGEN</h1>
-      <p>SISTEM PEMANTAUAN TERMAL DAN GAS CO PADA KARHUTLA</p>
+      <div class="brand">SANDVOLT <span>REGEN</span></div>
+      <div class="subtitle">
+        SAND-BASED THERMAL ENERGY & GAS CO MONITORING SYSTEM
+      </div>
     </div>
-  </div>
 
-  <div class="header-right">
-    <div class="pill">
-      <span class="dot offline" id="connectionDot"></span>
-      <span id="connectionText">Menunggu perangkat</span>
+    <div class="connection" id="connection">
+      MENUNGGU DATA
     </div>
-    <button class="secondary" onclick="refreshData()">↻ Perbarui data</button>
   </div>
 </header>
 
 <main>
-  <section class="page-title">
-    <div>
-      <div class="eyebrow">Panel pemantauan / 01</div>
-      <h2>Dasbor Pemantauan</h2>
-      <div class="subtitle">
-        Pemantauan suhu penyimpanan energi pasir dan pembacaan
-        sensor gas secara daring.
-      </div>
-    </div>
-    <div class="updated">
-      PEMBARUAN TERAKHIR<br>
-      <strong id="lastUpdate">Belum ada data</strong>
-    </div>
-  </section>
 
-  <div class="section-title">
-    <h3>01. Ringkasan Pengukuran</h3>
-    <span>Data terbaru dari perangkat</span>
+  <h2 class="section-title">SYSTEM OVERVIEW</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Suhu Tengah Pasir</div>
+      <div class="value" id="t1">--</div>
+      <div class="unit">°C | MAX6675 T1</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Suhu Permukaan</div>
+      <div class="value" id="t2">--</div>
+      <div class="unit">°C | MAX6675 T2</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Energi Termal</div>
+      <div class="value" id="energy">--</div>
+      <div class="unit" id="energyKJ">Joule</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Gas Sensor MQ-7</div>
+      <div class="value" id="co">--</div>
+      <div class="unit">ADC | 0–1023</div>
+    </div>
+
   </div>
 
-  <section class="grid">
-    <div class="card">
-      <span class="metric-icon">◉</span>
-      <div class="metric-label">Suhu tengah pasir (T1)</div>
-      <div class="metric-value" id="t1">--</div>
-      <div class="metric-unit">Derajat Celsius (°C)</div>
-      <div class="metric-foot">Pengukuran bagian tengah pasir</div>
+  <h2 class="section-title">THERMAL CONTROL</h2>
+
+  <div class="grid">
+
+    <div class="card heater-card" id="heaterCard">
+      <div class="card-label">Heater Status</div>
+      <div class="value heater-off" id="heater">--</div>
+      <div class="unit">MOSFET D1</div>
     </div>
 
     <div class="card">
-      <span class="metric-icon">◉</span>
-      <div class="metric-label">Suhu permukaan (T2)</div>
-      <div class="metric-value" id="t2">--</div>
-      <div class="metric-unit">Derajat Celsius (°C)</div>
-      <div class="metric-foot">Pengukuran bagian permukaan pasir</div>
+      <div class="card-label">Target Suhu</div>
+      <div class="value">80°C</div>
+      <div class="unit">Setpoint heater</div>
     </div>
 
     <div class="card">
-      <span class="metric-icon">ϟ</span>
-      <div class="metric-label">Energi termal</div>
-      <div class="metric-value" id="energy">--</div>
-      <div class="metric-unit">Kilojoule (kJ)</div>
-      <div class="metric-foot">Nilai yang dikirim perangkat</div>
+      <div class="card-label">Koneksi Perangkat</div>
+      <div class="value offline" id="device">--</div>
+      <div class="unit">ESP8266 Wi-Fi</div>
     </div>
 
     <div class="card">
-      <span class="metric-icon">⌁</span>
-      <div class="metric-label">Pembacaan MQ-7</div>
-      <div class="metric-value" id="mq7">--</div>
-      <div class="metric-unit">Nilai ADC mentah</div>
-      <div class="metric-foot">Bukan konsentrasi CO dalam ppm</div>
+      <div class="card-label">Pembaruan Terakhir</div>
+      <div class="value" style="font-size:17px" id="lastUpdate">--</div>
+      <div class="unit">Waktu data ThingSpeak</div>
     </div>
-  </section>
 
-  <div class="section-title">
-    <h3>02. Grafik Pemantauan</h3>
-    <span>Riwayat data dari ThingSpeak</span>
   </div>
 
-  <section class="panel-grid">
-    <div class="card">
-      <div class="panel-title">Perubahan Suhu Pasir</div>
-      <div class="panel-subtitle">
-        Perbandingan suhu bagian tengah dan permukaan pasir.
-      </div>
-      <div class="chart-wrap">
-        <canvas id="temperatureChart"></canvas>
-      </div>
+  <div class="panel">
+    <h2>Grafik Perubahan Suhu Pasir</h2>
+    <div class="chart-container">
+      <canvas id="temperatureChart"></canvas>
     </div>
-
-    <div class="card">
-      <div class="panel-title">Pembacaan Sensor MQ-7</div>
-      <div class="panel-subtitle">
-        Perubahan sinyal keluaran analog sensor (ADC).
-      </div>
-      <div class="chart-wrap">
-        <canvas id="gasChart"></canvas>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-title">
-    <h3>03. Kondisi Perangkat</h3>
-    <span>Status berdasarkan data yang diterima</span>
   </div>
 
-  <section class="panel-grid">
-    <div class="card">
-      <div class="panel-title">Status Operasional</div>
-      <div class="panel-subtitle">Informasi kondisi sistem pemantauan.</div>
-
-      <div class="status-row">
-        <span>Koneksi perangkat</span>
-        <span class="status-value" id="deviceStatus">Belum diketahui</span>
-      </div>
-      <div class="status-row">
-        <span>Status pemanas</span>
-        <span class="status-value" id="heaterStatus">Belum diketahui</span>
-      </div>
-      <div class="status-row">
-        <span>Waktu pengujian</span>
-        <span class="status-value" id="elapsed">--</span>
-      </div>
-      <div class="status-row">
-        <span>Status suhu</span>
-        <span class="status-value" id="temperatureStatus">Menunggu data</span>
-      </div>
-      <div class="status-row">
-        <span>Jumlah data diterima</span>
-        <span class="status-value" id="dataCount">0</span>
-      </div>
-
-      <div class="notice">
-        Batas pengamatan suhu pada dasbor adalah 90°C.
-        Peringatan ini hanya untuk pemantauan dan bukan pengganti
-        pengaman suhu fisik pada rangkaian pemanas.
-      </div>
+  <div class="panel">
+    <h2>Grafik Energi Termal</h2>
+    <div class="chart-container">
+      <canvas id="energyChart"></canvas>
     </div>
-
-    <div class="card">
-      <div class="panel-title">Catatan Peringatan</div>
-      <div class="panel-subtitle">
-        Perubahan kondisi yang terdeteksi oleh dasbor.
-      </div>
-      <div id="alarmLog">
-        <div class="empty">Belum ada catatan peringatan.</div>
-      </div>
-      <button class="secondary" onclick="enableNotifications()">
-        Aktifkan notifikasi browser
-      </button>
-    </div>
-  </section>
-
-  <div class="section-title">
-    <h3>04. Riwayat Pengukuran</h3>
-    <button class="secondary" onclick="downloadCSV()">Unduh CSV</button>
   </div>
 
-  <section class="card">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Waktu</th>
-            <th>Suhu T1 (°C)</th>
-            <th>Suhu T2 (°C)</th>
-            <th>Energi (kJ)</th>
-            <th>MQ-7 (ADC)</th>
-            <th>Pemanas</th>
-          </tr>
-        </thead>
-        <tbody id="history">
-          <tr><td colspan="6" class="empty">Menunggu data pengukuran...</td></tr>
-        </tbody>
-      </table>
+  <div class="panel">
+    <h2>Grafik Pembacaan MQ-7</h2>
+    <div class="chart-container">
+      <canvas id="gasChart"></canvas>
     </div>
-  </section>
-
-  <div class="section-title">
-    <h3>05. Informasi Sistem</h3>
   </div>
 
-  <section class="card">
+  <div class="panel">
+    <h2>Informasi Sistem</h2>
+
     <div class="status-row">
-      <span>Nama sistem</span><strong>SANDVOLT REGEN</strong>
+      <span>Komunikasi ThingSpeak</span>
+      <strong id="cloudStatus">Menunggu</strong>
     </div>
+
     <div class="status-row">
-      <span>Mikrokontroler</span><strong>ESP8266 NodeMCU</strong>
+      <span>Status pemanas</span>
+      <strong id="heaterInfo">Menunggu</strong>
     </div>
+
     <div class="status-row">
-      <span>Sensor suhu</span><strong>Termokopel tipe K + MAX6675</strong>
+      <span>Status sensor suhu</span>
+      <strong id="sensorStatus">Menunggu</strong>
     </div>
+
     <div class="status-row">
-      <span>Sensor gas</span><strong>MQ-7</strong>
+      <span>Interval pembaruan</span>
+      <strong>20 detik</strong>
     </div>
-    <div class="status-row">
-      <span>Platform penyimpanan data</span><strong>ThingSpeak</strong>
-    </div>
-    <div class="status-row">
-      <span>Metode komunikasi</span><strong>Wi-Fi / Internet</strong>
-    </div>
-  </section>
+
+  </div>
+
 </main>
 
 <footer>
-  <strong>SANDVOLT REGEN</strong><br>
-  Sistem pemantauan penyimpanan energi termal berbasis pasir
-  dan sensor gas.<br>
-  Dasbor ini merupakan media pemantauan hasil eksperimen,
-  bukan perangkat keselamatan industri tersertifikasi.
+  SANDVOLT REGEN | THERMAL ENERGY RESERVOIR
+  <br><br>
+  Integrated Thermal Storage and Environmental Monitoring
 </footer>
 
 <script>
 
 
 const CHANNEL_ID = "3624943";
-const READ_API_KEY = "MGCXBQ0ZJA7J1HJJ";
-
-const REFRESH_INTERVAL = 20000;
-const TEMP_LIMIT = 90;
-const MAX_HISTORY = 30;
-
-let temperatureChart;
-let gasChart;
-let historyData = [];
-let alarmStates = {};
-let notificationReady = false;
 
 
+const READ_API_KEY = "";
 
-function formatNumber(value, digits=2) {
-  const n = Number(value);
-  return Number.isFinite(n) ? n.toFixed(digits) : "--";
-}
-
-function formatTime(date) {
-  return new Date(date).toLocaleString("id-ID", {
-    day:"2-digit",month:"short",year:"numeric",
-    hour:"2-digit",minute:"2-digit",second:"2-digit"
-  });
-}
-
-function setConnection(online) {
-  document.getElementById("connectionDot").className =
-    "dot " + (online ? "online" : "offline");
-
-  document.getElementById("connectionText").textContent =
-    online ? "Terhubung" : "Tidak terhubung";
-
-  document.getElementById("deviceStatus").textContent =
-    online ? "Terhubung" : "Tidak terhubung";
-
-  document.getElementById("deviceStatus").className =
-    online ? "status-value" : "status-value error";
-}
-
-function createCharts() {
-  temperatureChart = new Chart(
-    document.getElementById("temperatureChart"), {
-      type:"line",
-      data:{
-        labels:[],
-        datasets:[
-          {
-            label:"Suhu tengah (T1)",
-            data:[],
-            borderColor:"#174b3a",
-            backgroundColor:"#174b3a",
-            tension:.3
-          },
-          {
-            label:"Suhu permukaan (T2)",
-            data:[],
-            borderColor:"#d68a32",
-            backgroundColor:"#d68a32",
-            tension:.3
-          }
-        ]
-      },
-      options:{
-        responsive:true,
-        maintainAspectRatio:false,
-        interaction:{intersect:false,mode:"index"},
-        scales:{
-          y:{title:{display:true,text:"Suhu (°C)"}},
-          x:{ticks:{maxTicksLimit:7}}
-        }
-      }
-    }
-  );
-
-  gasChart = new Chart(
-    document.getElementById("gasChart"), {
-      type:"line",
-      data:{
-        labels:[],
-        datasets:[{
-          label:"Sinyal MQ-7",
-          data:[],
-          borderColor:"#237457",
-          backgroundColor:"rgba(35,116,87,.12)",
-          fill:true,
-          tension:.3
-        }]
-      },
-      options:{
-        responsive:true,
-        maintainAspectRatio:false,
-        scales:{
-          y:{title:{display:true,text:"Nilai ADC"}},
-          x:{ticks:{maxTicksLimit:7}}
-        }
-      }
-    }
-  );
-}
-
-function updateCharts(feeds) {
-  const labels = feeds.map(f =>
-    new Date(f.created_at).toLocaleTimeString("id-ID", {
-      hour:"2-digit",minute:"2-digit"
-    })
-  );
-
-  temperatureChart.data.labels = labels;
-  temperatureChart.data.datasets[0].data =
-    feeds.map(f => Number(f.field1));
-  temperatureChart.data.datasets[1].data =
-    feeds.map(f => Number(f.field2));
-
-  gasChart.data.labels = labels;
-  gasChart.data.datasets[0].data =
-    feeds.map(f => Number(f.field4));
-
-  temperatureChart.update();
-  gasChart.update();
-}
+const API_URL =
+  `https://api.thingspeak.com/channels/${CHANNEL_ID}/feeds.json?results=30`;
 
 
+let feeds = [];
 
-function addLog(message, type="info") {
-  const box = document.getElementById("alarmLog");
-
-  if (box.querySelector(".empty")) box.innerHTML = "";
-
-  const item = document.createElement("div");
-  item.className = "log-item";
-
-  const time = document.createElement("div");
-  time.className = "log-time";
-  time.textContent = formatTime(new Date());
-
-  const text = document.createElement("strong");
-  text.textContent = message;
-  text.style.color = type === "error" ? "#c94d42" : "#237457";
-
-  item.appendChild(time);
-  item.appendChild(text);
-  box.prepend(item);
-
-  while (box.children.length > 10) {
-    box.removeChild(box.lastChild);
-  }
-}
-
-function setAlarm(key, active, message) {
-  if (alarmStates[key] === active) return;
-
-  alarmStates[key] = active;
-
-  if (active) {
-    addLog(message, "error");
-
-    if (notificationReady &&
-        "Notification" in window &&
-        Notification.permission === "granted") {
-      new Notification("Peringatan SANDVOLT REGEN", {
-        body:message
-      });
-    }
-  } else if (message) {
-    addLog("Kondisi kembali normal: " + message);
-  }
-}
-
-async function enableNotifications() {
-  if (!("Notification" in window)) {
-    alert("Browser ini tidak mendukung notifikasi.");
-    return;
-  }
-
-  const permission = await Notification.requestPermission();
-
-  notificationReady = permission === "granted";
-
-  alert(notificationReady
-    ? "Notifikasi browser berhasil diaktifkan."
-    : "Izin notifikasi belum diberikan.");
-}
-
-function updateDashboard(feed, feeds) {
-  const t1 = Number(feed.field1);
-  const t2 = Number(feed.field2);
-  const energy = Number(feed.field3);
-  const mq7 = Number(feed.field4);
-  const heater = Number(feed.field5);
-  const elapsed = Number(feed.field6);
-
-  document.getElementById("t1").textContent =
-    formatNumber(t1) + " °C";
-
-  document.getElementById("t2").textContent =
-    formatNumber(t2) + " °C";
-
-  document.getElementById("energy").textContent =
-    formatNumber(energy) + " kJ";
-
-  document.getElementById("mq7").textContent =
-    Number.isFinite(mq7) ? Math.round(mq7) : "--";
-
-  document.getElementById("heaterStatus").textContent =
-    heater === 1 ? "MENYALA" :
-    heater === 0 ? "MATI" : "Tidak diketahui";
-
-  document.getElementById("elapsed").textContent =
-    Number.isFinite(elapsed)
-      ? Math.floor(elapsed / 60) + " menit " +
-        (Math.floor(elapsed) % 60) + " detik"
-      : "--";
-
-  document.getElementById("lastUpdate").textContent =
-    formatTime(feed.created_at);
-
-  const validTemperature =
-    Number.isFinite(t1) && Number.isFinite(t2);
-
-  document.getElementById("temperatureStatus").textContent =
-    !validTemperature ? "Data suhu tidak valid" :
-    Math.max(t1,t2) >= TEMP_LIMIT ? "Melewati batas pengamatan" :
-    "Dalam batas pengamatan";
-
-  document.getElementById("temperatureStatus").className =
-    !validTemperature || Math.max(t1,t2) >= TEMP_LIMIT
-      ? "status-value warning" : "status-value";
-
-  setAlarm(
-    "temperature",
-    validTemperature && Math.max(t1,t2) >= TEMP_LIMIT,
-    "Suhu pasir mencapai atau melebihi 90°C."
-  );
-
-  const age = Date.now() - new Date(feed.created_at).getTime();
-  const fresh = age <= 120000;
-
-  setConnection(fresh);
-
-  setAlarm(
-    "connection",
-    !fresh,
-    "Data perangkat tidak diperbarui selama lebih dari 2 menit."
-  );
-
-  document.getElementById("dataCount").textContent = feeds.length;
-
-  updateCharts(feeds);
-  updateHistory(feeds);
-}
-
-
-function updateHistory(feeds) {
-  historyData = feeds.slice().reverse();
-
-  const tbody = document.getElementById("history");
-  tbody.innerHTML = "";
-
-  historyData.forEach(feed => {
-    const row = document.createElement("tr");
-
-    const values = [
-      formatTime(feed.created_at),
-      formatNumber(feed.field1),
-      formatNumber(feed.field2),
-      formatNumber(feed.field3),
-      feed.field4 ?? "--",
-      Number(feed.field5) === 1 ? "Menyala" :
-      Number(feed.field5) === 0 ? "Mati" : "--"
-    ];
-
-    values.forEach(value => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.appendChild(cell);
-    });
-
-    tbody.appendChild(row);
-  });
-}
-
-
-
-async function refreshData() {
-  if (!CHANNEL_ID) {
-    setConnection(false);
-    addLog("ID saluran ThingSpeak belum diisi.", "error");
-    return;
-  }
-
-  const url =
-    `https://api.thingspeak.com/channels/${CHANNEL_ID}/feeds.json?results=${MAX_HISTORY}` +
-    (READ_API_KEY ? `&api_key=${READ_API_KEY}` : "");
+async function ambilData() {
 
   try {
-    const response = await fetch(url);
 
-    if (!response.ok) throw new Error("Gagal mengakses ThingSpeak");
+    let url = API_URL;
 
-    const result = await response.json();
-
-    if (!result.feeds || result.feeds.length === 0) {
-      throw new Error("Belum ada data pengukuran.");
+    if (READ_API_KEY) {
+      url += "&api_key=" + READ_API_KEY;
     }
 
-    const validFeeds = result.feeds.filter(f =>
-      f.field1 !== null || f.field2 !== null ||
-      f.field3 !== null || f.field4 !== null
+    const response = await fetch(url, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (!data.feeds || data.feeds.length === 0) {
+      throw new Error("Belum ada data ThingSpeak");
+    }
+
+    feeds = data.feeds.filter(f =>
+      f.field1 !== null &&
+      f.field2 !== null &&
+      f.field4 !== null &&
+      f.field5 !== null
     );
 
-    if (!validFeeds.length) {
-      throw new Error("Data belum tersedia.");
+    if (feeds.length === 0) {
+      throw new Error("Field belum lengkap");
     }
 
-    const latest = validFeeds[validFeeds.length - 1];
+    const terbaru = feeds[feeds.length - 1];
 
-    updateDashboard(latest, validFeeds);
+    tampilkanData(terbaru);
 
-  } catch (error) {
-    setConnection(false);
-    setAlarm("connection", true,
-      "Gagal mengambil data: " + error.message);
+    gambarGrafik();
+
+    document.getElementById("connection").textContent =
+      "DATA CLOUD TERHUBUNG";
+
+    document.getElementById("cloudStatus").textContent =
+      "Terhubung";
+
+  } catch(error) {
+
     console.error(error);
+
+    document.getElementById("connection").textContent =
+      "GAGAL MEMBACA DATA";
+
+    document.getElementById("cloudStatus").textContent =
+      "Tidak tersedia";
   }
 }
 
 
-function downloadCSV() {
-  if (!historyData.length) {
-    alert("Belum ada data yang dapat diunduh.");
-    return;
+
+function tampilkanData(data) {
+
+  const T1 = Number(data.field1);
+  const T2 = Number(data.field2);
+  const MQ7 = Number(data.field3);
+  const energy = Number(data.field4);
+  const heater = Number(data.field5);
+
+  document.getElementById("t1").textContent =
+    T1.toFixed(2);
+
+  document.getElementById("t2").textContent =
+    T2.toFixed(2);
+
+  document.getElementById("energy").textContent =
+    energy.toFixed(2);
+
+  document.getElementById("energyKJ").textContent =
+    (energy / 1000).toFixed(3) + " kJ";
+
+  document.getElementById("co").textContent =
+    MQ7.toFixed(0);
+
+  const heaterElement =
+    document.getElementById("heater");
+
+  const heaterCard =
+    document.getElementById("heaterCard");
+
+  if (heater === 1) {
+
+    heaterElement.textContent = "ON";
+    heaterElement.className = "value heater-on";
+
+    heaterCard.style.borderLeftColor = "#16834a";
+
+    document.getElementById("heaterInfo").textContent =
+      "AKTIF";
+
+  } else {
+
+    heaterElement.textContent = "OFF";
+    heaterElement.className = "value heater-off";
+
+    heaterCard.style.borderLeftColor = "#aeb9c1";
+
+    document.getElementById("heaterInfo").textContent =
+      "NONAKTIF";
   }
 
-  const header = [
-    "Waktu","Suhu Tengah (C)","Suhu Permukaan (C)",
-    "Energi (kJ)","MQ7 ADC","Status Pemanas","Waktu Pengujian (detik)"
-  ];
+  const waktu = new Date(data.created_at);
 
-  const rows = historyData.map(f => [
-    f.created_at,f.field1,f.field2,f.field3,
-    f.field4,f.field5,f.field6
-  ]);
+  document.getElementById("lastUpdate").textContent =
+    waktu.toLocaleTimeString("id-ID");
 
-  const csv = [header,...rows]
-    .map(row => row.map(value =>
-      `"${String(value ?? "").replace(/"/g,'""')}"`
-    ).join(","))
-    .join("\n");
+  const selisih = Date.now() - waktu.getTime();
 
-  const blob = new Blob(["\uFEFF" + csv], {
-    type:"text/csv;charset=utf-8;"
+  const device = document.getElementById("device");
+
+  if (selisih < 60000) {
+
+    device.textContent = "ONLINE";
+    device.className = "value online";
+
+    document.getElementById("sensorStatus").textContent =
+      "Data diterima";
+
+  } else {
+
+    device.textContent = "OFFLINE";
+    device.className = "value offline";
+
+    document.getElementById("sensorStatus").textContent =
+      "Data kedaluwarsa";
+  }
+}
+
+
+
+function gambarGrafik() {
+
+  gambarSatuGrafik(
+    "temperatureChart",
+    [
+      {
+        key: "field1",
+        label: "Suhu Tengah T1"
+      },
+      {
+        key: "field2",
+        label: "Suhu Permukaan T2"
+      }
+    ],
+    "°C"
+  );
+
+  gambarSatuGrafik(
+    "energyChart",
+    [
+      {
+        key: "field4",
+        label: "Energi Termal"
+      }
+    ],
+    "J"
+  );
+
+  gambarSatuGrafik(
+    "gasChart",
+    [
+      {
+        key: "field3",
+        label: "MQ-7 ADC"
+      }
+    ],
+    "ADC"
+  );
+}
+
+function gambarSatuGrafik(id, series, unit) {
+
+  const canvas = document.getElementById(id);
+  const ctx = canvas.getContext("2d");
+
+  const rect = canvas.getBoundingClientRect();
+
+  const ratio = window.devicePixelRatio || 1;
+
+  canvas.width = rect.width * ratio;
+  canvas.height = rect.height * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  const width = rect.width;
+  const height = rect.height;
+
+  ctx.clearRect(0, 0, width, height);
+
+  if (feeds.length === 0) return;
+
+  const values = feeds.flatMap(f =>
+    series.map(s => Number(f[s.key]))
+  ).filter(Number.isFinite);
+
+  if (values.length === 0) return;
+
+  let min = Math.min(...values);
+  let max = Math.max(...values);
+
+  if (min === max) {
+    min -= 1;
+    max += 1;
+  }
+
+  const pad = {
+    left: 48,
+    right: 15,
+    top: 25,
+    bottom: 35
+  };
+
+  const plotWidth = width - pad.left - pad.right;
+  const plotHeight = height - pad.top - pad.bottom;
+
+
+  ctx.strokeStyle = "#e6ebef";
+  ctx.lineWidth = 1;
+
+  for (let i = 0; i <= 4; i++) {
+
+    const y = pad.top + plotHeight * i / 4;
+
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(width - pad.right, y);
+    ctx.stroke();
+
+    const value = max - (max - min) * i / 4;
+
+    ctx.fillStyle = "#647482";
+    ctx.font = "11px Arial";
+    ctx.fillText(value.toFixed(1), 3, y + 4);
+  }
+
+  
+  const colors = ["#16834a", "#2877b8"];
+
+  series.forEach((s, index) => {
+
+    ctx.beginPath();
+
+    ctx.strokeStyle = colors[index];
+    ctx.lineWidth = 2.5;
+
+    feeds.forEach((f, i) => {
+
+      const value = Number(f[s.key]);
+
+      const x = pad.left +
+        (feeds.length === 1 ? 0 :
+        i / (feeds.length - 1) * plotWidth);
+
+      const y = pad.top +
+        (max - value) / (max - min) * plotHeight;
+
+      if (i === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+    });
+
+    ctx.stroke();
   });
 
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = "Data_Pengujian_SANDVOLT_REGEN.csv";
-  link.click();
-  URL.revokeObjectURL(link.href);
+ 
+  series.forEach((s, index) => {
+
+    const x = pad.left + index * 145;
+
+    ctx.fillStyle = colors[index];
+    ctx.fillRect(x, 5, 10, 10);
+
+    ctx.fillStyle = "#354656";
+    ctx.font = "11px Arial";
+    ctx.fillText(s.label, x + 15, 14);
+  });
+
+  ctx.fillStyle = "#647482";
+  ctx.font = "11px Arial";
+
+  ctx.fillText(
+    unit,
+    pad.left,
+    height - 8
+  );
 }
 
 
-createCharts();
-refreshData();
-setInterval(refreshData, REFRESH_INTERVAL);
 
-if ("Notification" in window &&
-    Notification.permission === "granted") {
-  notificationReady = true;
-}
+ambilData();
+
+setInterval(ambilData, 20000);
+
+window.addEventListener("resize", gambarGrafik);
+
 </script>
 
 </body>
